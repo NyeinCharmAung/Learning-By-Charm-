@@ -1,9 +1,10 @@
 {
+  "id": "/Learning-By-Charm-/",
   "name": "Learning By Charm",
   "short_name": "Learning By Charm",
   "description": "JLPT N5 & N4 Japanese Study Hub - Kotoba, Kanji & Radicals, Grammar",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/Learning-By-Charm-/",
+  "scope": "/Learning-By-Charm-/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#eef4fc",
@@ -13,7 +14,13 @@
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
