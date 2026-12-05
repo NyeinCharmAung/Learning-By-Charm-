@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning By Charm | JLPT N5 & N4 Japanese Study Hub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Noto Sans JP, Noto Sans Myanmar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Myanmar', 'Noto Sans JP', 'sans-serif'],
+            jp: ['Noto Sans JP', 'sans-serif'],
+            mm: ['Noto Sans Myanmar', 'sans-serif'],
+          },
+          colors: {
+            pearl: {
+              50: '#f7faff',
+              100: '#eef4fc',
+              200: '#e2ebf8',
+              300: '#cfdcf2',
+            },
+            cobalt: {
+              400: '#4f94ff',
+              500: '#1d6ff2',
+              600: '#1456d1',
+              700: '#1e3fa8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Neumorphic & Soft 3D Claymorphic Styling matching reference design */
+    :root {
+      --bg-gradient: linear-gradient(145deg, #f3f7fe 0%, #e6eefb 50%, #eef3fc 100%);
+      --card-bg: rgba(244, 248, 255, 0.82);
+      --card-solid: #eef4fc;
+      --shadow-outer: 10px 10px 24px rgba(166, 186, 219, 0.42), -8px -8px 20px rgba(255, 255, 255, 0.92);
+      --shadow-sm: 5px 5px 14px rgba(166, 186, 219, 0.35), -4px -4px 12px rgba(255, 255, 255, 0.9);
+      --shadow-inset: inset 4px 4px 10px rgba(166, 186, 219, 0.35), inset -4px -4px 10px rgba(255, 255, 255, 0.95);
+      --border-glass: 1px solid rgba(255, 255, 255, 0.85);
+      --text-primary: #0f172a;
+      --text-secondary: #52627a;
+    }
+
+    html.dark {
+      --bg-gradient: linear-gradient(145deg, #0b1120 0%, #111a2e 50%, #0d1526 100%);
+      --card-bg: rgba(22, 33, 56, 0.78);
+      --card-solid: #162138;
+      --shadow-outer: 10px 10px 26px rgba(4, 8, 18, 0.65), -6px -6px 18px rgba(38, 56, 92, 0.25);
+      --shadow-sm: 5px 5px 14px rgba(4, 8, 18, 0.55), -3px -3px 10px rgba(38, 56, 92, 0.22);
+      --shadow-inset: inset 4px 4px 10px rgba(5, 10, 22, 0.65), inset -3px -3px 8px rgba(42, 62, 102, 0.25);
+      --border-glass: 1px solid rgba(99, 145, 235, 0.18);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    .neu-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-outer);
+      border: var(--border-glass);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.35s ease;
+    }
+
+    .neu-card-hover:hover {
+      transform: translateY(-3px);
+    }
+
+    .neu-pill {
+      background: var(--card-solid);
+      box-shadow: var(--shadow-sm);
+      border: var(--border-glass);
+      transition: all 0.22s ease;
+    }
+
+    .neu-pill:active, .neu-inset {
+      background: var(--card-solid);
+      box-shadow: var(--shadow-inset);
+      border: var(--border-glass);
+    }
+
+    .btn-cobalt {
+      background: linear-gradient(135deg, #2678ff 0%, #1558d6 55%, #2b3fc9 100%);
+      box-shadow: 0 10px 24px -4px rgba(29, 111, 242, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      transition: all 0.25s ease;
+    }
+
+    .btn-cobalt:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -4px rgba(29, 111, 242, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-cobalt:active {
+      transform: translateY(0);
+    }
+
+    /* Ambient 3D Decorative Orbs from Reference Design */
+    .orb-3d {
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92), rgba(186, 212, 255, 0.55) 58%, rgba(79, 148, 255, 0.45) 100%);
+      box-shadow: 16px 20px 42px rgba(126, 159, 219, 0.35), inset -6px -6px 18px rgba(59, 130, 246, 0.35), inset 6px 6px 16px rgba(255, 255, 255, 0.95);
+      pointer-events: none;
+    }
+
+    html.dark .orb-3d {
+      background: radial-gradient(circle at 30% 30%, rgba(56, 97, 179, 0.45), rgba(22, 38, 74, 0.55) 60%, rgba(13, 24, 48, 0.8) 100%);
+      box-shadow: 16px 20px 42px rgba(3, 7, 18, 0.65), inset -6px -6px 18px rgba(37, 99, 235, 0.28), inset 4px 4px 14px rgba(147, 197, 253, 0.18);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 130, 180, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(29, 111, 242, 0.5);
+    }
+
+    /* Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Smooth View Fade */
+    .view-section {
+      animation: fadeSlideIn 0.28s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-cobalt-500 selection:text-white pb-24 md:pb-12">
+
+  <!-- Ambient Floating 3D Orbs (Matching Image Aesthetic) -->
+  <div class="fixed -top-24 -left-24 w-72 h-72 orb-3d opacity-80 z-0"></div>
+  <div class="fixed top-1/3 -right-20 w-56 h-56 orb-3d opacity-70 z-0"></div>
+  <div class="fixed -bottom-28 -left-16 w-64 h-64 orb-3d opacity-75 z-0"></div>
+  <div class="fixed -bottom-24 -right-20 w-72 h-72 orb-3d opacity-65 z-0"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 lg:bottom-6 right-4 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="neu-card rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2.5 shadow-xl">
+      <span class="w-2.5 h-2.5 rounded-full bg-cobalt-500 shrink-0"></span>
+      <span id="toastText">Saved!</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 px-4 pt-3 pb-2">
+    <nav class="max-w-7xl mx-auto neu-card rounded-3xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Logo & Website Name -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl neu-pill flex items-center justify-center p-1.5 shrink-0 group-hover:scale-105 transition-transform">
+          <!-- Custom 3-Wave Ribbon Logo inspired by reference image -->
+          <svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="waveWhite" x1="20" y1="8" x2="45" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#cbd8f5"/>
+              </linearGradient>
+              <linearGradient id="waveMid" x1="16" y1="16" x2="42" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4da1ff"/>
+                <stop offset="100%" stop-color="#1765e5"/>
+              </linearGradient>
+              <linearGradient id="waveDeep" x1="12" y1="26" x2="36" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1d6ff2"/>
+                <stop offset="100%" stop-color="#0d389c"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 8C32 8 44 17 44 27C44 33 39 37 36 39C38 33 35 28 30 23C25 18 28 11 32 8Z" fill="url(#waveWhite)"/>
+            <path d="M24 16C24 16 40 25 40 36C40 43 34 47 30 50C33 43 29 37 22 31C16 26 19 19 24 16Z" fill="url(#waveMid)"/>
+            <path d="M18 26C18 26 34 34 34 45C34 51 29 55 26 57C28 51 25 46 18 40C12 35 14 29 18 26Z" fill="url(#waveDeep)"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-extrabold text-base sm:text-lg tracking-tight leading-tight bg-gradient-to-r from-slate-900 via-cobalt-600 to-cobalt-500 dark:from-white dark:via-blue-200 dark:to-cobalt-400 bg-clip-text text-transparent">
+            Learning By Charm
+          </span>
+          <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wider uppercase">
+            JLPT N5 • N4 Academy
+          </span>
+        </div>
+      </button>
+
+      <!-- Desktop Menu Bar: Home, Dashboard, Kotoba, Kanji, Grammar -->
+      <div class="hidden lg:flex items-center gap-1.5 p-1.5 rounded-2xl neu-inset">
+        <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+          Home
+        </button>
+        <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+          Dashboard
+        </button>
+        <button onclick="navigateTo('kotoba')" data-nav="kotoba" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+          Kotoba
+        </button>
+        <button onclick="navigateTo('kanji')" data-nav="kanji" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+          Kanji & Radicals
+        </button>
+        <button onclick="navigateTo('grammar')" data-nav="grammar" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+          Grammar
+        </button>
+      </div>
+
+      <!-- Right Actions: Chat Link with Person Icon + Theme Toggle -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Chat Button with Person Icon linking to https://nyeincharmaung.carrd.co/ -->
+        <a href="https://nyeincharmaung.carrd.co/" target="_blank" rel="noopener noreferrer"
+           class="btn-cobalt px-3.5 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-md"
+           title="Chat with Nyein Charm Aung">
+          <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
+            <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <span>Chat</span>
+        </a>
+
+        <!-- Top-Right Dark/Light Mode Squircle Button -->
+        <button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode"
+                class="w-11 h-11 rounded-2xl neu-pill flex items-center justify-center text-slate-800 dark:text-amber-300 hover:scale-105 transition-transform">
+          <!-- Crescent Moon Icon (Light Mode) -->
+          <svg id="moonIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Sun Icon (Dark Mode) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <div class="lg:hidden fixed bottom-3 left-3 right-3 z-40">
+    <div class="neu-card rounded-3xl px-2 py-2 flex items-center justify-around shadow-xl">
+      <button onclick="navigateTo('home')" data-nav="home" class="mobile-nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-2xl text-[11px] font-semibold">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="mobile-nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-2xl text-[11px] font-semibold">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button onclick="navigateTo('kotoba')" data-nav="kotoba" class="mobile-nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-2xl text-[11px] font-semibold">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Kotoba</span>
+      </button>
+      <button onclick="navigateTo('kanji')" data-nav="kanji" class="mobile-nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-2xl text-[11px] font-semibold">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+        <span>Kanji</span>
+      </button>
+      <button onclick="navigateTo('grammar')" data-nav="grammar" class="mobile-nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-2xl text-[11px] font-semibold">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        <span>Grammar</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="view-section space-y-8">
+      <!-- Hero Section -->
+      <div class="max-w-xl mx-auto text-center pt-4 pb-2">
+        <!-- Elevated 3D Squircle Emblem -->
+        <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-[2rem] neu-card flex items-center justify-center p-5 mb-6 relative">
+          <svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="heroWaveWhite" x1="20" y1="8" x2="45" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#cbd8f5"/>
+              </linearGradient>
+              <linearGradient id="heroWaveMid" x1="16" y1="16" x2="42" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4da1ff"/>
+                <stop offset="100%" stop-color="#1765e5"/>
+              </linearGradient>
+              <linearGradient id="heroWaveDeep" x1="12" y1="26" x2="36" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1d6ff2"/>
+                <stop offset="100%" stop-color="#0d389c"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 8C32 8 44 17 44 27C44 33 39 37 36 39C38 33 35 28 30 23C25 18 28 11 32 8Z" fill="url(#heroWaveWhite)"/>
+            <path d="M24 16C24 16 40 25 40 36C40 43 34 47 30 50C33 43 29 37 22 31C16 26 19 19 24 16Z" fill="url(#heroWaveMid)"/>
+            <path d="M18 26C18 26 34 34 34 45C34 51 29 55 26 57C28 51 25 46 18 40C12 35 14 29 18 26Z" fill="url(#heroWaveDeep)"/>
+          </svg>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-2">
+          Learning By Charm
+        </h1>
+        <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400 font-medium mb-3">
+          JLPT N5 & N4 Japanese Mastery
+        </p>
+        <p class="font-mm text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed mb-7">
+          ဂျပန်စာ JLPT N5 နှင့် N4 အတွက် Kotoba (ဝေါဟာရ)၊ Kanji နှင့် Radicals (ခန်းဂျိအခြေခံအစိတ်အပိုင်းများ)၊ Grammar (သဒ္ဒါ) များကို စနစ်တကျ လေ့လာနိုင်ပါပြီ။
+        </p>
+
+        <!-- Tactile Neumorphic Quick Search Pill -->
+        <div class="space-y-3.5 max-w-md mx-auto">
+          <div class="neu-pill rounded-full px-5 py-3.5 flex items-center gap-3">
+            <svg class="w-5 h-5 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="homeQuickSearch" type="text"
+                   onkeydown="if(event.key==='Enter') handleHomeSearch()"
+                   placeholder="Search Kotoba, Kanji, Grammar (ဥပမာ - 食べる, 食, ～ています)..."
+                   class="w-full bg-transparent text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none" />
+            <button onclick="handleHomeSearch()" class="text-xs font-bold text-cobalt-500 hover:text-cobalt-600 px-2 py-1 rounded-lg">
+              Go
+            </button>
+          </div>
+
+          <!-- Primary Cobalt Pill CTA Button -->
+          <button onclick="navigateTo('dashboard')" class="w-full btn-cobalt rounded-full py-3.5 px-6 font-bold text-base flex items-center justify-between">
+            <span class="w-8"></span>
+            <span>Start Learning Dashboard</span>
+            <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- Divider Motto -->
+        <div class="mt-7 flex items-center justify-center gap-3 text-[11px] font-semibold tracking-[0.2em] text-slate-400 uppercase">
+          <span>STUDY</span>
+          <span>•</span>
+          <span>PRACTICE</span>
+          <span>•</span>
+          <span>MASTER N5 & N4</span>
+        </div>
+      </div>
+
+      <!-- Quick Search Results Banner (Hidden unless used on Home) -->
+      <div id="homeSearchResultsBox" class="hidden max-w-4xl mx-auto neu-card rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-base sm:text-lg">Search Results (<span id="homeSearchCount">0</span>)</h3>
+          <button onclick="document.getElementById('homeSearchResultsBox').classList.add('hidden')" class="text-xs font-semibold text-slate-500 hover:text-cobalt-500">
+            Clear ✕
+          </button>
+        </div>
+        <div id="homeSearchResultsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Quick Level & Category Launch Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
+        <!-- Kotoba Card -->
+        <div onclick="openCategoryWithLevel('kotoba', 'ALL')" class="neu-card neu-card-hover rounded-3xl p-6 cursor-pointer group flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl neu-pill flex items-center justify-center text-cobalt-500 font-jp font-bold text-xl group-hover:scale-110 transition-transform">
+                語
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-500/10 text-cobalt-600 dark:text-blue-300">
+                N5 & N4
+              </span>
+            </div>
+            <h3 class="text-lg font-bold mb-1">Kotoba (ဝေါဟာရ)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-mm mb-4 leading-relaxed">
+              နေ့စဉ်သုံး စကားလုံးများ၊ ကြိယာများနှင့် နာမဝိသေသနများကို အသံထွက်နှင့်တကွ လေ့လာရန်။
+            </p>
+          </div>
+          <div class="flex items-center justify-between text-xs font-semibold text-cobalt-600 dark:text-cobalt-400 pt-3 border-t border-slate-200/60 dark:border-slate-700/60">
+            <span id="homeCountKotoba">24 Core Words</span>
+            <span class="group-hover:translate-x-1 transition-transform">Explore →</span>
+          </div>
+        </div>
+
+        <!-- Kanji & Radicals Card -->
+        <div onclick="openCategoryWithLevel('kanji', 'ALL')" class="neu-card neu-card-hover rounded-3xl p-6 cursor-pointer group flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl neu-pill flex items-center justify-center text-indigo-500 font-jp font-bold text-xl group-hover:scale-110 transition-transform">
+                漢
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">
+                Radicals
+              </span>
+            </div>
+            <h3 class="text-lg font-bold mb-1">Kanji & Radicals</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-mm mb-4 leading-relaxed">
+              ခန်းဂျိစာလုံးများ၏ အခြေခံအစိတ်အပိုင်း (部首) များနှင့် On/Kun အသံထွက်များကို မှတ်သားရန်။
+            </p>
+          </div>
+          <div class="flex items-center justify-between text-xs font-semibold text-indigo-600 dark:text-indigo-400 pt-3 border-t border-slate-200/60 dark:border-slate-700/60">
+            <span id="homeCountKanji">20 Kanji + 12 Radicals</span>
+            <span class="group-hover:translate-x-1 transition-transform">Explore →</span>
+          </div>
+        </div>
+
+        <!-- Grammar Card -->
+        <div onclick="openCategoryWithLevel('grammar', 'ALL')" class="neu-card neu-card-hover rounded-3xl p-6 cursor-pointer group flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl neu-pill flex items-center justify-center text-emerald-500 font-jp font-bold text-xl group-hover:scale-110 transition-transform">
+                文
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
+                Patterns
+              </span>
+            </div>
+            <h3 class="text-lg font-bold mb-1">Grammar (သဒ္ဒါ)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-mm mb-4 leading-relaxed">
+              N5 နှင့် N4 သဒ္ဒါပုံစံများ၊ ဝါကျတည်ဆောက်ပုံနှင့် မြန်မာဘာသာပြန် ဥပမာဝါကျများ။
+            </p>
+          </div>
+          <div class="flex items-center justify-between text-xs font-semibold text-emerald-600 dark:text-emerald-400 pt-3 border-t border-slate-200/60 dark:border-slate-700/60">
+            <span id="homeCountGrammar">16 Essential Rules</span>
+            <span class="group-hover:translate-x-1 transition-transform">Explore →</span>
+          </div>
+        </div>
+
+        <!-- Dashboard & Quiz Card -->
+        <div onclick="navigateTo('dashboard')" class="neu-card neu-card-hover rounded-3xl p-6 cursor-pointer group flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl neu-pill flex items-center justify-center text-amber-500 font-jp font-bold text-xl group-hover:scale-110 transition-transform">
+                試
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-600 dark:text-amber-300">
+                Quiz & Track
+              </span>
+            </div>
+            <h3 class="text-lg font-bold mb-1">Progress & Quiz</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-mm mb-4 leading-relaxed">
+              မိမိလေ့လာပြီးစီးမှု အခြေအနေကို စစ်ဆေးပြီး JLPT N5/N4 အစမ်းမေးခွန်းများ ဖြေဆိုရန်။
+            </p>
+          </div>
+          <div class="flex items-center justify-between text-xs font-semibold text-amber-600 dark:text-amber-400 pt-3 border-t border-slate-200/60 dark:border-slate-700/60">
+            <span id="homeMasteredBadge">0% Mastered</span>
+            <span class="group-hover:translate-x-1 transition-transform">Open →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: DASHBOARD ==================== -->
+    <section id="view-dashboard" class="view-section hidden space-y-6 max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Study Dashboard</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mm mt-1">
+            JLPT N5 နှင့် N4 သင်ခန်းစာ ပြီးစီးမှုမှတ်တမ်းနှင့် ဉာဏ်စမ်းလေ့ကျင့်ခန်း
+          </p>
+        </div>
+        <button onclick="resetProgress()" class="neu-pill px-4 py-2 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-rose-500 self-start sm:self-auto">
+          Reset Progress
+        </button>
+      </div>
+
+      <!-- Top Summary Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="neu-card rounded-3xl p-5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Overall Mastery</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="dashOverallPct" class="text-3xl font-extrabold text-cobalt-500">0%</span>
+            <span id="dashOverallCount" class="text-xs text-slate-500 dark:text-slate-400">0 / 60</span>
+          </div>
+          <div class="w-full h-2 rounded-full neu-inset mt-3 overflow-hidden">
+            <div id="dashOverallBar" class="h-full bg-gradient-to-r from-cobalt-400 to-cobalt-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="neu-card rounded-3xl p-5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Kotoba Mastered</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="dashKotobaCount" class="text-3xl font-extrabold text-blue-600 dark:text-blue-400">0</span>
+            <span id="dashKotobaTotal" class="text-xs text-slate-500 dark:text-slate-400">/ 24</span>
+          </div>
+          <button onclick="navigateTo('kotoba')" class="mt-3 text-xs font-semibold text-cobalt-500 hover:underline">Study Kotoba →</button>
+        </div>
+
+        <div class="neu-card rounded-3xl p-5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Kanji Mastered</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="dashKanjiCount" class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">0</span>
+            <span id="dashKanjiTotal" class="text-xs text-slate-500 dark:text-slate-400">/ 20</span>
+          </div>
+          <button onclick="navigateTo('kanji')" class="mt-3 text-xs font-semibold text-indigo-500 hover:underline">Study Kanji →</button>
+        </div>
+
+        <div class="neu-card rounded-3xl p-5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Grammar Mastered</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="dashGrammarCount" class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">0</span>
+            <span id="dashGrammarTotal" class="text-xs text-slate-500 dark:text-slate-400">/ 16</span>
+          </div>
+          <button onclick="navigateTo('grammar')" class="mt-3 text-xs font-semibold text-emerald-500 hover:underline">Study Grammar →</button>
+        </div>
+      </div>
+
+      <!-- N5 vs N4 Level Trackers & Interactive Quiz -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Level Breakdown -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="neu-card rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-600 dark:text-sky-300">Beginner</span>
+                <h3 class="text-lg font-bold mt-2">JLPT N5 Track</h3>
+              </div>
+              <span id="n5PctLabel" class="text-xl font-extrabold text-sky-500">0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full neu-inset overflow-hidden">
+              <div id="n5Bar" class="h-full bg-sky-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="openCategoryWithLevel('kotoba', 'N5')" class="neu-pill px-3 py-1.5 rounded-xl text-xs font-semibold hover:text-cobalt-500">N5 Kotoba</button>
+              <button onclick="openCategoryWithLevel('kanji', 'N5')" class="neu-pill px-3 py-1.5 rounded-xl text-xs font-semibold hover:text-cobalt-500">N5 Kanji</button>
+              <button onclick="openCategoryWithLevel('grammar', 'N5')" class="neu-pill px-3 py-1.5 rounded-xl text-xs font-semibold hover:text-cobalt-500">N5 Grammar</button>
+            </div>
+          </div>
+
+          <div class="neu-card rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">Elementary</span>
+                <h3 class="text-lg font-bold mt-2">JLPT N4 Track</h3>
+              </div>
+              <span id="n4PctLabel" class="text-xl font-extrabold text-indigo-500">0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full neu-inset overflow-hidden">
+              <div id="n4Bar" class="h-full bg-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="openCategoryWithLevel('kotoba', 'N4')" class="neu-pill px-3 py-1.5 rounded-xl text-xs font-semibold hover:text-indigo-500">N4 Kotoba</button>
+              <button onclick="openCategoryWithLevel('kanji', 'N4')" class="neu-pill px-3 py-1.5 rounded-xl text-xs font-semibold hover:text-indigo-500">N4 Kanji</button>
+              <button onclick="openCategoryWithLevel('grammar', 'N4')" class="neu-pill px-3 py-1.5 rounded-xl text-xs font-semibold hover:text-indigo-500">N4 Grammar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Practice Mini-Quiz -->
+        <div class="lg:col-span-7 neu-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-cobalt-500/15 text-cobalt-600 dark:text-blue-300">
+                  Quick Practice Quiz
+                </span>
+                <span id="quizLevelBadge" class="px-2.5 py-1 rounded-full text-xs font-bold neu-pill">N5</span>
+              </div>
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                Score: <span id="quizScore" class="text-cobalt-500 font-bold">0</span> / <span id="quizTotal">0</span>
+              </div>
+            </div>
+
+            <p id="quizPromptSub" class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+              Choose the correct meaning
+            </p>
+            <h3 id="quizQuestion" class="font-jp text-2xl sm:text-3xl font-bold mb-5 leading-snug">
+              食べる (たべる)
+            </h3>
+
+            <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Populated by JS -->
+            </div>
+
+            <div id="quizFeedback" class="hidden mt-4 p-3.5 rounded-2xl neu-inset text-xs sm:text-sm font-mm"></div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between">
+            <span class="text-xs text-slate-400 font-mm">မေးခွန်းအသစ်များဖြင့် နေ့စဉ်လေ့ကျင့်ပါ</span>
+            <button onclick="nextQuizQuestion()" class="btn-cobalt px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold">
+              Next Question →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: KOTOBA ==================== -->
+    <section id="view-kotoba" class="view-section hidden space-y-6 max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Kotoba (ဝေါဟာရ)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mm mt-1">
+            JLPT N5 & N4 အရေးကြီး စကားလုံးများနှင့် ဥပမာဝါကျများ
+          </p>
+        </div>
+
+        <!-- View Mode Toggle: Grid vs Flashcard -->
+        <div class="flex items-center gap-2 p-1.5 rounded-2xl neu-inset self-start">
+          <button id="kotobaModeGridBtn" onclick="setKotobaMode('grid')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all btn-cobalt">
+            Cards Grid
+          </button>
+          <button id="kotobaModeFlashBtn" onclick="setKotobaMode('flashcard')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-300">
+            Flashcards
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters Bar -->
+      <div class="neu-card rounded-3xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setKotobaLevel('ALL')" data-klevel="ALL" class="klevel-btn px-3.5 py-1.5 rounded-full text-xs font-bold">All Levels</button>
+          <button onclick="setKotobaLevel('N5')" data-klevel="N5" class="klevel-btn px-3.5 py-1.5 rounded-full text-xs font-bold">JLPT N5</button>
+          <button onclick="setKotobaLevel('N4')" data-klevel="N4" class="klevel-btn px-3.5 py-1.5 rounded-full text-xs font-bold">JLPT N4</button>
+        </div>
+
+        <div class="neu-inset rounded-full px-4 py-2 flex items-center gap-2 sm:w-72">
+          <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="kotobaSearch" oninput="renderKotoba()" type="text" placeholder="Search Japanese, English, Myanmar..."
+                 class="w-full bg-transparent text-xs sm:text-sm focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- Grid Container -->
+      <div id="kotobaGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Flashcard Container -->
+      <div id="kotobaFlashcardContainer" class="hidden max-w-lg mx-auto space-y-5 pt-2">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 px-2">
+          <span>Card <span id="fcIndex">1</span> of <span id="fcTotal">24</span></span>
+          <span>Tap card to flip ↻</span>
+        </div>
+
+        <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer h-80 select-none">
+          <div id="flashcardInner" class="relative w-full h-full transform-style-3d">
+            <!-- Front -->
+            <div class="absolute inset-0 backface-hidden neu-card rounded-[2rem] p-8 flex flex-col items-center justify-center text-center">
+              <span id="fcLevelBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-cobalt-500/15 text-cobalt-600 dark:text-blue-300 mb-4">N5</span>
+              <div id="fcReading" class="font-jp text-base text-slate-500 dark:text-slate-400 mb-1">たべる</div>
+              <div id="fcWord" class="font-jp text-4xl sm:text-5xl font-bold mb-4">食べる</div>
+              <button onclick="event.stopPropagation(); speakCurrentFlashcard()" class="neu-pill px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 text-cobalt-600 dark:text-blue-300">
+                <span>🔊 Listen</span>
+              </button>
+            </div>
+
+            <!-- Back -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 neu-card rounded-[2rem] p-7 flex flex-col items-center justify-center text-center">
+              <span id="fcPos" class="text-xs font-bold uppercase tracking-wider text-cobalt-500 mb-2">Verb (Ru-Verb)</span>
+              <h3 id="fcMeaningEn" class="text-2xl font-extrabold mb-1">To eat</h3>
+              <p id="fcMeaningMm" class="font-mm text-lg font-semibold text-slate-700 dark:text-slate-200 mb-4">စားသည်</p>
+              <div class="neu-inset rounded-2xl p-3.5 w-full text-left">
+                <p id="fcExampleJp" class="font-jp text-sm font-medium mb-1">毎朝パンを食べます。</p>
+                <p id="fcExampleMm" class="font-mm text-xs text-slate-500 dark:text-slate-400">မနက်တိုင်း ပေါင်မုန့်စားပါသည်။</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <button onclick="prevFlashcard()" class="neu-pill flex-1 py-3 rounded-full text-xs sm:text-sm font-bold">
+            ← Previous
+          </button>
+          <button id="fcMasterBtn" onclick="toggleCurrentFlashcardMastered()" class="neu-pill px-5 py-3 rounded-full text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400">
+            ✓ Mastered
+          </button>
+          <button onclick="nextFlashcard()" class="btn-cobalt flex-1 py-3 rounded-full text-xs sm:text-sm font-bold">
+            Next →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: KANJI & RADICALS ==================== -->
+    <section id="view-kanji" class="view-section hidden space-y-6 max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Kanji & Radicals (ခန်းဂျိ)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mm mt-1">
+            အခြေခံ Radical (部首) အစိတ်အပိုင်းများဖြင့် ခန်းဂျိစာလုံးများကို လွယ်ကူစွာ မှတ်သားပါ
+          </p>
+        </div>
+
+        <!-- Sub-Tab: Kanji List vs Radicals Guide -->
+        <div class="flex items-center gap-2 p-1.5 rounded-2xl neu-inset self-start">
+          <button id="kanjiTabBtn" onclick="setKanjiSubTab('kanji')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all btn-cobalt">
+            Kanji Characters
+          </button>
+          <button id="radicalTabBtn" onclick="setKanjiSubTab('radicals')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-300">
+            Radicals (部首)
+          </button>
+        </div>
+      </div>
+
+      <!-- Kanji Sub-view -->
+      <div id="kanjiCharactersPane" class="space-y-5">
+        <div class="neu-card rounded-3xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setKanjiLevel('ALL')" data-jlevel="ALL" class="jlevel-btn px-3.5 py-1.5 rounded-full text-xs font-bold">All Levels</button>
+            <button onclick="setKanjiLevel('N5')" data-jlevel="N5" class="jlevel-btn px-3.5 py-1.5 rounded-full text-xs font-bold">JLPT N5</button>
+            <button onclick="setKanjiLevel('N4')" data-jlevel="N4" class="jlevel-btn px-3.5 py-1.5 rounded-full text-xs font-bold">JLPT N4</button>
+          </div>
+          <div class="neu-inset rounded-full px-4 py-2 flex items-center gap-2 sm:w-72">
+            <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="kanjiSearch" oninput="renderKanji()" type="text" placeholder="Search Kanji, Radical, Meaning..."
+                   class="w-full bg-transparent text-xs sm:text-sm focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="kanjiGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- Radicals Sub-view -->
+      <div id="radicalsPane" class="hidden space-y-5">
+        <div class="neu-card rounded-3xl p-5 font-mm text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <strong class="text-cobalt-600 dark:text-blue-300">Radical (部首 - Bushu) ဆိုတာဘာလဲ?</strong><br>
+          ခန်းဂျိစာလုံးတိုင်းတွင် အဓိပ္ပာယ်ကို အရိပ်အမြွက်ပေးသော အခြေခံအစိတ်အပိုင်း (Radical) ပါရှိပါသည်။ ဥပမာ - <span class="font-jp font-bold">氵</span> (ရေ) ပါသော ခန်းဂျိများသည် ရေနှင့်ဆိုင်သော အဓိပ္ပာယ်ရှိပြီး <span class="font-jp font-bold">亻</span> (လူ) ပါသော ခန်းဂျိများသည် လူ၏အပြုအမူနှင့် သက်ဆိုင်ပါသည်။
+        </div>
+        <div id="radicalsGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: GRAMMAR ==================== -->
+    <section id="view-grammar" class="view-section hidden space-y-6 max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Grammar (သဒ္ဒါ)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mm mt-1">
+            JLPT N5 နှင့် N4 ဝါကျတည်ဆောက်ပုံ စည်းမျဉ်းများနှင့် မြန်မာရှင်းလင်းချက်
+          </p>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="neu-card rounded-3xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setGrammarLevel('ALL')" data-glevel="ALL" class="glevel-btn px-3.5 py-1.5 rounded-full text-xs font-bold">All Levels</button>
+          <button onclick="setGrammarLevel('N5')" data-glevel="N5" class="glevel-btn px-3.5 py-1.5 rounded-full text-xs font-bold">JLPT N5</button>
+          <button onclick="setGrammarLevel('N4')" data-glevel="N4" class="glevel-btn px-3.5 py-1.5 rounded-full text-xs font-bold">JLPT N4</button>
+        </div>
+        <div class="neu-inset rounded-full px-4 py-2 flex items-center gap-2 sm:w-72">
+          <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="grammarSearch" oninput="renderGrammar()" type="text" placeholder="Search grammar pattern..."
+                 class="w-full bg-transparent text-xs sm:text-sm focus:outline-none" />
+        </div>
+      </div>
+
+      <div id="grammarListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-slate-200/60 dark:border-slate-800/80 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p class="font-semibold">Learning By Charm • JLPT N5 & N4 Japanese Study Hub</p>
+    <p class="font-mm mt-1">ဂျပန်စာလေ့လာသူများအတွက် စေတနာဖြင့် ဖန်တီးထားပါသည်။</p>
+  </footer>
+
+  <script>
+    // ==================== DATASET: KOTOBA (N5 & N4) ====================
+    const KOTOBA_DATA = [
+      { id: 'k1', level: 'N5', word: '食べる', reading: 'たべる', pos: 'Ru-Verb', en: 'To eat', mm: 'စားသည်', exJp: '毎朝パンを食べます。', exMm: 'မနက်တိုင်း ပေါင်မုန့်စားပါသည်။' },
+      { id: 'k2', level: 'N5', word: '飲む', reading: 'のむ', pos: 'U-Verb', en: 'To drink', mm: 'သောက်သည်', exJp: '水をたくさん飲みます。', exMm: 'ရေများများ သောက်ပါသည်။' },
+      { id: 'k3', level: 'N5', word: '行く', reading: 'いく', pos: 'U-Verb', en: 'To go', mm: 'သွားသည်', exJp: '明日学校へ行きます。', exMm: 'မနက်ဖြန် ကျောင်းသို့သွားပါမည်။' },
+      { id: 'k4', level: 'N5', word: '勉強する', reading: 'べんきょうする', pos: 'Irregular Verb', en: 'To study', mm: 'စာလေ့လာသည်', exJp: '毎日日本語を勉強します。', exMm: 'နေ့တိုင်း ဂျပန်စာ လေ့လာပါသည်။' },
+      { id: 'k5', level: 'N5', word: '新しい', reading: 'あたらしい', pos: 'I-Adjective', en: 'New', mm: 'အသစ်ဖြစ်သော', exJp: '新しいパソコンを買いました。', exMm: 'ကွန်ပျူတာအသစ် ဝယ်ခဲ့ပါသည်။' },
+      { id: 'k6', level: 'N5', word: '静か', reading: 'しずか (な)', pos: 'Na-Adjective', en: 'Quiet / Peaceful', mm: 'တိတ်ဆိတ်သော', exJp: 'この図書館はとても静かです。', exMm: 'ဒီစာကြည့်တိုက်က အရမ်းတိတ်ဆိတ်ပါတယ်။' },
+      { id: 'k7', level: 'N5', word: '時間', reading: 'じかん', pos: 'Noun', en: 'Time / Hour', mm: 'အချိန် / နာရီ', exJp: '今日は時間がありません。', exMm: 'ဒီနေ့ အချိန်မရှိပါဘူး။' },
+      { id: 'k8', level: 'N5', word: '友達', reading: 'ともだち', pos: 'Noun', en: 'Friend', mm: 'သူငယ်ချင်း', exJp: '友達と映画を見ました。', exMm: 'သူငယ်ချင်းနှင့် ရုပ်ရှင်ကြည့်ခဲ့ပါသည်။' },
+      { id: 'k9', level: 'N5', word: '高い', reading: 'たかい', pos: 'I-Adjective', en: 'Expensive / Tall', mm: 'ဈေးကြီးသော / မြင့်သော', exJp: 'この鞄は少し高いです。', exMm: 'ဒီအိတ်က နည်းနည်းဈေးကြီးပါတယ်။' },
+      { id: 'k10', level: 'N5', word: '電車', reading: 'でんしゃ', pos: 'Noun', en: 'Train', mm: 'ရထား', exJp: '電車で会社に行きます。', exMm: 'ရထားဖြင့် ကုမ္ပဏီသို့ သွားပါသည်။' },
+      { id: 'k11', level: 'N5', word: '見る', reading: 'みる', pos: 'Ru-Verb', en: 'To see / watch', mm: 'ကြည့်သည်', exJp: '夜テレビを見ます。', exMm: 'ညဘက် တီဗီကြည့်ပါသည်။' },
+      { id: 'k12', level: 'N5', word: '元気', reading: 'げんき (な)', pos: 'Na-Adjective', en: 'Healthy / Energetic', mm: 'ကျန်းမာသော / တက်ကြွသော', exJp: 'お元気ですか。はい、元気です。', exMm: 'နေကောင်းပါသလား။ ဟုတ်ကဲ့၊ နေကောင်းပါတယ်။' },
+
+      { id: 'k13', level: 'N4', word: '経験', reading: 'けいけん', pos: 'Noun / Suru-Verb', en: 'Experience', mm: 'အတွေ့အကြုံ', exJp: 'いい経験になりました。', exMm: 'အတွေ့အကြုံကောင်း တစ်ခု ဖြစ်ခဲ့ပါတယ်။' },
+      { id: 'k14', level: 'N4', word: '準備', reading: 'じゅんび', pos: 'Noun / Suru-Verb', en: 'Preparation', mm: 'ပြင်ဆင်ခြင်း', exJp: '旅行の準備をしています。', exMm: 'ခရီးသွားဖို့ ပြင်ဆင်နေပါတယ်။' },
+      { id: 'k15', level: 'N4', word: '約束', reading: 'やくそく', pos: 'Noun / Suru-Verb', en: 'Promise / Appointment', mm: 'ကတိ / ချိန်းဆိုမှု', exJp: '友達と約束があります。', exMm: 'သူငယ်ချင်းနှင့် ချိန်းထားတာရှိပါတယ်။' },
+      { id: 'k16', level: 'N4', word: '調べる', reading: 'しらべる', pos: 'Ru-Verb', en: 'To investigate / look up', mm: 'ရှာဖွေစစ်ဆေးသည်', exJp: '辞書で言葉の意味を調べます。', exMm: 'အဘိဓာန်ထဲမှာ စကားလုံးအဓိပ္ပာယ်ကို ရှာပါတယ်။' },
+      { id: 'k17', level: 'N4', word: '続ける', reading: 'つづける', pos: 'Ru-Verb', en: 'To continue', mm: 'ဆက်လုပ်သည်', exJp: 'これからも勉強を続けます。', exMm: 'နောက်လည်း စာဆက်လေ့လာသွားပါမယ်။' },
+      { id: 'k18', level: 'N4', word: '複雑', reading: 'ふくざつ (な)', pos: 'Na-Adjective', en: 'Complicated / Complex', mm: 'ရှုပ်ထွေးသော', exJp: '日本の敬語は少し複雑です。', exMm: 'ဂျပန်ယဉ်ကျေးမှုအသုံးအနှုန်းက နည်းနည်းရှုပ်ထွေးပါတယ်။' },
+      { id: 'k19', level: 'N4', word: '安心', reading: 'あんしん', pos: 'Noun / Suru-Verb', en: 'Relief / Peace of mind', mm: 'စိတ်အေးခြင်း / စိတ်ချခြင်း', exJp: '連絡が来て安心しました。', exMm: 'အဆက်အသွယ်ရလို့ စိတ်အေးသွားပါပြီ။' },
+      { id: 'k20', level: 'N4', word: '必要', reading: 'ひつよう (な)', pos: 'Na-Adjective', en: 'Necessary / Essential', mm: 'လိုအပ်သော', exJp: 'パスポートが必要です。', exMm: 'နိုင်ငံကူးလက်မှတ် လိုအပ်ပါသည်။' },
+      { id: 'k21', level: 'N4', word: '集める', reading: 'あつめる', pos: 'Ru-Verb', en: 'To collect / gather', mm: 'စုဆောင်းသည်', exJp: '切手を集めるのが趣味です。', exMm: 'တံဆိပ်ခေါင်း စုဆောင်းရတာ ဝါသနာပါပါတယ်။' },
+      { id: 'k22', level: 'N4', word: '特別', reading: 'とくべつ (な)', pos: 'Na-Adjective', en: 'Special', mm: 'အထူးဖြစ်သော', exJp: '今日は特別な日です。', exMm: 'ဒီနေ့က အထူးနေ့တစ်နေ့ ဖြစ်ပါတယ်။' },
+      { id: 'k23', level: 'N4', word: '間に合う', reading: 'まにあう', pos: 'U-Verb', en: 'To be in time for', mm: 'အချိန်မီသည်', exJp: '終電に間に合いました。', exMm: 'နောက်ဆုံးရထားကို အချိန်မီခဲ့ပါတယ်။' },
+      { id: 'k24', level: 'N4', word: '将来', reading: 'しょうらい', pos: 'Noun', en: 'Future', mm: 'အနာဂတ်', exJp: '将来日本で働きたいです。', exMm: 'အနာဂတ်မှာ ဂျပန်မှာ အလုပ်လုပ်ချင်ပါတယ်။' }
+    ];
+
+    // ==================== DATASET: KANJI & RADICALS ====================
+    const KANJI_DATA = [
+      { id: 'j1', level: 'N5', char: '日', strokes: 4, radical: '日 (Sun / နေ)', on: 'ニチ, ジツ', kun: 'ひ, -か', en: 'Day / Sun', mm: 'နေ / နေ့ရက်', compounds: ['日本 (にほん - Japan)', '毎日 (まいにち - Every day)'] },
+      { id: 'j2', level: 'N5', char: '月', strokes: 4, radical: '月 (Moon / လ)', on: 'ゲツ, ガツ', kun: 'つき', en: 'Month / Moon', mm: 'လ / လပိုင်း', compounds: ['月曜日 (げつようび - Monday)', '一月 (いちがつ - January)'] },
+      { id: 'j3', level: 'N5', char: '水', strokes: 4, radical: '水 (Water / ရေ)', on: 'スイ', kun: 'みず', en: 'Water', mm: 'ရေ', compounds: ['水曜日 (すいようび - Wednesday)', 'お水 (おみず - Water)'] },
+      { id: 'j4', level: 'N5', char: '休', strokes: 6, radical: '亻 (Person) + 木 (Tree)', on: 'キュウ', kun: 'やす-む', en: 'Rest / Holiday', mm: 'အနားယူသည် / ပိတ်ရက်', compounds: ['休み (やすみ - Holiday)', '休日 (きゅうじつ - Day off)'] },
+      { id: 'j5', level: 'N5', char: '見', strokes: 7, radical: '見 (See / မျက်လုံး)', on: 'ケン', kun: 'み-る', en: 'See / Look', mm: 'မြင်သည် / ကြည့်သည်', compounds: ['見る (みる - To see)', '見学 (けんがく - Study visit)'] },
+      { id: 'j6', level: 'N5', char: '食', strokes: 9, radical: '食 (Eat / အစားအစာ)', on: 'ショク', kun: 'た-べる', en: 'Eat / Food', mm: 'စားသည် / အစားအစာ', compounds: ['食べる (たべる - To eat)', '食事 (しょくじ - Meal)'] },
+      { id: 'j7', level: 'N5', char: '語', strokes: 14, radical: '言 (Speech / စကား)', on: 'ゴ', kun: 'かた-る', en: 'Language / Word', mm: 'ဘာသာစကား', compounds: ['日本語 (にほんご - Japanese)', '英語 (えいご - English)'] },
+      { id: 'j8', level: 'N5', char: '学', strokes: 8, radical: '子 (Child / ကလေး)', on: 'ガク', kun: 'まな-ぶ', en: 'Study / Learning', mm: 'ပညာသင်ကြားခြင်း', compounds: ['学校 (がっこう - School)', '学生 (がくせい - Student)'] },
+      { id: 'j9', level: 'N5', char: '買', strokes: 12, radical: '貝 (Shell / ငွေကြေး)', on: 'バイ', kun: 'か-う', en: 'Buy', mm: 'ဝယ်သည်', compounds: ['買う (かう - To buy)', '買い物 (かいもの - Shopping)'] },
+      { id: 'j10', level: 'N5', char: '電', strokes: 13, radical: '雨 (Rain / မိုး)', on: 'デン', kun: '-', en: 'Electricity', mm: 'လျှပ်စစ်', compounds: ['電車 (でんしゃ - Train)', '電話 (でんわ - Telephone)'] },
+
+      { id: 'j11', level: 'N4', char: '海', strokes: 9, radical: '氵 (Water / ရေ)', on: 'カイ', kun: 'うみ', en: 'Sea / Ocean', mm: 'ပင်လယ်', compounds: ['海外 (かいがい - Overseas)', '海 (うみ - Sea)'] },
+      { id: 'j12', level: 'N4', char: '思', strokes: 9, radical: '心 (Heart / စိတ်)', on: 'シ', kun: 'おも-う', en: 'Think', mm: 'တွေးထင်သည်', compounds: ['思う (おもう - To think)', '思い出 (おもいで - Memory)'] },
+      { id: 'j13', level: 'N4', char: '教', strokes: 11, radical: '攵 (Action / လှုပ်ရှားမှု)', on: 'キョウ', kun: 'おし-える', en: 'Teach', mm: 'သင်ကြားပေးသည်', compounds: ['教える (おしえる - To teach)', '教室 (きょうしつ - Classroom)'] },
+      { id: 'j14', level: 'N4', char: '旅', strokes: 10, radical: '方 (Direction / အရပ်မျက်နှာ)', on: 'リョ', kun: 'たび', en: 'Travel / Trip', mm: 'ခရီးသွားခြင်း', compounds: ['旅行 (りょこう - Travel)', '旅館 (りょかん - Japanese Inn)'] },
+      { id: 'j15', level: 'N4', char: '病', strokes: 10, radical: '疒 (Sickness / ဖျားနာမှု)', on: 'ビョウ', kun: 'やまい', en: 'Illness / Sick', mm: 'ရောဂါ / ဖျားနာခြင်း', compounds: ['病院 (びょういん - Hospital)', '病気 (びょうき - Illness)'] },
+      { id: 'j16', level: 'N4', char: '運', strokes: 12, radical: '辶 (Movement / သွားလာမှု)', on: 'ウン', kun: 'はこ-ぶ', en: 'Carry / Luck / Move', mm: 'သယ်ဆောင်သည် / ကံကြမ္မာ', compounds: ['運転 (うんてん - Driving)', '運動 (うんどう - Exercise)'] },
+      { id: 'j17', level: 'N4', char: '働', strokes: 13, radical: '亻 (Person) + 動 (Move)', on: 'ドウ', kun: 'はたら-く', en: 'Work', mm: 'အလုပ်လုပ်သည်', compounds: ['働く (はたらく - To work)', '労働 (ろうどう - Labor)'] },
+      { id: 'j18', level: 'N4', char: '使', strokes: 8, radical: '亻 (Person / လူ)', on: 'シ', kun: 'つか-う', en: 'Use', mm: 'အသုံးပြုသည်', compounds: ['使う (つかう - To use)', '大使館 (たいしかん - Embassy)'] },
+      { id: 'j19', level: 'N4', char: '開', strokes: 12, radical: '門 (Gate / တံခါး)', on: 'カイ', kun: 'あ-ける, ひら-く', en: 'Open', mm: 'ဖွင့်သည်', compounds: ['開ける (あける - To open)', '開始 (かいし - Start)'] },
+      { id: 'j20', level: 'N4', char: '習', strokes: 11, radical: '羽 (Wings / အတောင်ပံ)', on: 'シュウ', kun: 'なら-う', en: 'Learn / Practice', mm: 'သင်ယူလေ့ကျင့်သည်', compounds: ['習う (ならう - To learn)', '練習 (れんしゅう - Practice)'] }
+    ];
+
+    const RADICALS_DATA = [
+      { symbol: '亻', name: 'Ninben (にんべん)', en: 'Person', mm: 'လူနှင့်သက်ဆိုင်သော', examples: '休 (Rest), 体 (Body), 働 (Work), 使 (Use)' },
+      { symbol: '氵', name: 'Sanzui (さんずい)', en: 'Water', mm: 'ရေ၊ အရည်နှင့်သက်ဆိုင်သော', examples: '海 (Sea), 池 (Pond), 洗 (Wash), 泳 (Swim)' },
+      { symbol: '木', name: 'Kihen (きへん)', en: 'Tree / Wood', mm: 'သစ်ပင်၊ သစ်သားနှင့်သက်ဆိုင်သော', examples: '休 (Rest), 林 (Woods), 森 (Forest), 校 (School)' },
+      { symbol: '言', name: 'Gonben (ごんべん)', en: 'Speech / Words', mm: 'စကားပြောဆိုခြင်းနှင့်သက်ဆိုင်သော', examples: '語 (Language), 話 (Talk), 読 (Read), 記 (Write)' },
+      { symbol: '心 / 忄', name: 'Kokoro / Risshinben', en: 'Heart / Mind', mm: 'စိတ်ခံစားချက်နှင့်သက်ဆိုင်သော', examples: '思 (Think), 急 (Hurry), 忘 (Forget), 忙 (Busy)' },
+      { symbol: '辶', name: 'Shinnyou (しんにょう)', en: 'Road / Movement', mm: 'လမ်းခရီး၊ သွားလာလှုပ်ရှားမှု', examples: '道 (Road), 近 (Near), 遠 (Far), 運 (Carry)' },
+      { symbol: '門', name: 'Mongamae (もんがまえ)', en: 'Gate / Door', mm: 'တံခါးပေါက်၊ အဝင်အထွက်', examples: '開 (Open), 閉 (Close), 間 (Interval), 聞 (Hear)' },
+      { symbol: '食 / 飠', name: 'Shokuhen (しょくへん)', en: 'Food / Eat', mm: 'အစားအသောက်နှင့်သက်ဆိုင်သော', examples: '飲 (Drink), 飯 (Meal), 館 (Building/Hall)' },
+      { symbol: '日', name: 'Nichihen (にちへん)', en: 'Sun / Day', mm: 'နေရောင်၊ အချိန်ကာလ', examples: '明 (Bright), 時 (Time), 曜 (Weekday), 晴 (Sunny)' },
+      { symbol: '貝', name: 'Kaihen (かいへん)', en: 'Shell / Money', mm: 'ငွေကြေး၊ တန်ဖိုးနှင့်သက်ဆိုင်သော', examples: '買 (Buy), 売 (Sell), 貸 (Lend), 質 (Quality)' },
+      { symbol: '疒', name: 'Yamaidare (やまいだれ)', en: 'Sickness', mm: 'ဖျားနာခြင်း၊ ရောဂါ', examples: '病 (Illness), 痛 (Pain), 疲 (Tired)' },
+      { symbol: '雨', name: 'Amekanmuri (あめかんむり)', en: 'Rain / Weather', mm: 'မိုးလေဝသ၊ သဘာဝဖြစ်စဉ်', examples: '電 (Electricity), 雪 (Snow), 雲 (Cloud)' }
+    ];
+
+    // ==================== DATASET: GRAMMAR (N5 & N4) ====================
+    const GRAMMAR_DATA = [
+      {
+        id: 'g1', level: 'N5', pattern: '～ています', rule: 'Verb (て-form) + います',
+        en: 'Ongoing action / Current state',
+        mm: 'လက်ရှိ လုပ်ဆောင်နေဆဲ ဖြစ်သည် (~နေသည်)',
+        ex1Jp: '今、日本語を勉強しています。', ex1Mm: 'အခု ဂျပန်စာ လေ့လာနေပါသည်။',
+        ex2Jp: '兄は東京に住んでいます。', ex2Mm: 'အစ်ကိုက တိုကျိုမှာ နေထိုင်ပါသည်။'
+      },
+      {
+        id: 'g2', level: 'N5', pattern: '～てください', rule: 'Verb (て-form) + ください',
+        en: 'Polite request ("Please do...")',
+        mm: 'ယဉ်ကျေးစွာ တောင်းဆိုခြင်း (~ပေးပါ)',
+        ex1Jp: 'ここに名前を書いてください。', ex1Mm: 'ဒီနေရာမှာ နာမည် ရေးပေးပါ။',
+        ex2Jp: 'ちょっと待ってください。', ex2Mm: 'ခဏ စောင့်ပေးပါ။'
+      },
+      {
+        id: 'g3', level: 'N5', pattern: '～てもいいです', rule: 'Verb (て-form) + もいいです',
+        en: 'Asking or giving permission ("May I... / You may...")',
+        mm: 'ခွင့်ပြုချက်တောင်းခြင်း / ပေးခြင်း (~လို့ရပါတယ်)',
+        ex1Jp: '写真を撮ってもいいですか。', ex1Mm: 'ဓာတ်ပုံ ရိုက်လို့ရပါသလား။',
+        ex2Jp: 'はい、どうぞ撮ってもいいです。', ex2Mm: 'ဟုတ်ကဲ့၊ ရိုက်လို့ရပါတယ်။'
+      },
+      {
+        id: 'g4', level: 'N5', pattern: '～てはいけません', rule: 'Verb (て-form) + はいけません',
+        en: 'Prohibition ("Must not / Do not...")',
+        mm: 'တားမြစ်ခြင်း (~လို့မရပါဘူး / မလုပ်ရ)',
+        ex1Jp: 'ここでタバコを吸ってはいけません。', ex1Mm: 'ဒီနေရာမှာ ဆေးလိပ်သောက်လို့ မရပါဘူး။',
+        ex2Jp: '図書館で大きく話してはいけません。', ex2Mm: 'စာကြည့်တိုက်မှာ အသံကျယ်ကျယ် စကားမပြောရပါ။'
+      },
+      {
+        id: 'g5', level: 'N5', pattern: '～たいです', rule: 'Verb (ます-stem) + たいです',
+        en: 'Expressing desire ("Want to...")',
+        mm: 'ဆန္ဒကို ဖော်ပြခြင်း (~ချင်ပါတယ်)',
+        ex1Jp: '来年、日本へ行きたいです。', ex1Mm: 'နောင်နှစ် ဂျပန်ကို သွားချင်ပါတယ်။',
+        ex2Jp: '冷たい水が飲みたいです。', ex2Mm: 'ရေအေးအေး သောက်ချင်ပါတယ်။'
+      },
+      {
+        id: 'g6', level: 'N5', pattern: '～たり ～たりします', rule: 'Verb (た-form) + り、Verb (た-form) + りします',
+        en: 'Listing representative actions ("Do things like A and B")',
+        mm: 'လုပ်ဆောင်ချက်များကို နမူနာထုတ်ပြခြင်း (~လိုက် ~လိုက် လုပ်သည်)',
+        ex1Jp: '日曜日は本を読んだり、音楽を聞いたりします。', ex1Mm: 'တနင်္ဂနွေနေ့မှာ စာအုပ်ဖတ်လိုက်၊ သီချင်းနားထောင်လိုက် လုပ်ပါတယ်။',
+        ex2Jp: '休みの日は掃除したり洗濯したりします。', ex2Mm: 'ပိတ်ရက်မှာ သန့်ရှင်းရေးလုပ်လိုက် အဝတ်လျှော်လိုက် လုပ်ပါတယ်။'
+      },
+      {
+        id: 'g7', level: 'N5', pattern: '～前に (まえに)', rule: 'Verb (Dictionary form) / Noun + の + 前に',
+        en: 'Before doing something',
+        mm: 'တစ်ခုခု မလုပ်မီ / မတိုင်ခင်',
+        ex1Jp: '寝る前に、歯を磨きます。', ex1Mm: 'မအိပ်ခင် သွားတိုက်ပါတယ်။',
+        ex2Jp: '食事の前に手を洗います。', ex2Mm: 'ထမင်းမစားခင် လက်ဆေးပါတယ်။'
+      },
+      {
+        id: 'g8', level: 'N5', pattern: '～たことがあります', rule: 'Verb (た-form) + ことがあります',
+        en: 'Past experience ("Have done... before")',
+        mm: 'အတွေ့အကြုံရှိဖူးခြင်း (~ဖူးပါတယ်)',
+        ex1Jp: '富士山に登ったことがあります。', ex1Mm: 'ဖူဂျီတောင်ကို တက်ဖူးပါတယ်။',
+        ex2Jp: '寿司を食べたことがありますか。', ex2Mm: 'ဆူရှီ စားဖူးပါသလား။'
+      },
+
+      {
+        id: 'g9', level: 'N4', pattern: '～なければなりません', rule: 'Verb (ない-stem) + なければなりません',
+        en: 'Obligation / Duty ("Must / Have to...")',
+        mm: 'မလုပ်မနေရ တာဝန်ရှိခြင်း (~ရပါမယ်)',
+        ex1Jp: '毎日薬を飲まなければなりません。', ex1Mm: 'နေ့တိုင်း ဆေးသောက်ရပါမယ်။',
+        ex2Jp: '明日早く起きなければなりません。', ex2Mm: 'မနက်ဖြန် စောစောထရပါမယ်။'
+      },
+      {
+        id: 'g10', level: 'N4', pattern: '～と思います', rule: 'Plain Form + と思います',
+        en: 'Expressing opinion or guess ("I think that...")',
+        mm: 'ထင်မြင်ချက်ကို ဖော်ပြခြင်း (~လို့ ထင်ပါတယ်)',
+        ex1Jp: '明日は雨が降ると思います。', ex1Mm: 'မနက်ဖြန် မိုးရွာမယ်လို့ ထင်ပါတယ်။',
+        ex2Jp: 'この試験は難しくないと思います。', ex2Mm: 'ဒီစာမေးပွဲက မခက်ဘူးလို့ ထင်ပါတယ်။'
+      },
+      {
+        id: 'g11', level: 'N4', pattern: '～ながら', rule: 'Verb (ます-stem) + ながら',
+        en: 'Simultaneous actions ("While doing...")',
+        mm: 'တစ်ပြိုင်နက်တည်း ပြုလုပ်ခြင်း (~ရင်းနှင့်)',
+        ex1Jp: '音楽を聞きながら勉強します。', ex1Mm: 'သီချင်းနားထောင်ရင်း စာလေ့လာပါတယ်။',
+        ex2Jp: '歩きながらスマホを見てはいけません。', ex2Mm: 'လမ်းလျှောက်ရင်း ဖုန်းမကြည့်ရပါ။'
+      },
+      {
+        id: 'g12', level: 'N4', pattern: '～てしまいます', rule: 'Verb (て-form) + しまいます',
+        en: 'Completion or regret ("Completely did / Accidentally did")',
+        mm: 'ပြီးစီးသွားခြင်း သို့မဟုတ် နောင်တရခြင်း (~သွားမိတယ် / ပြီးသွားပြီ)',
+        ex1Jp: '宿題を全部やってしまいました。', ex1Mm: 'အိမ်စာတွေ အကုန်လုပ်ပြီးသွားပါပြီ။',
+        ex2Jp: '電車に傘を忘れてしまいました。', ex2Mm: 'ရထားပေါ်မှာ ထီးမေ့ကျန်ခဲ့မိပါတယ်။'
+      },
+      {
+        id: 'g13', level: 'N4', pattern: '～やすい / ～にくい', rule: 'Verb (ます-stem) + やすい / にくい',
+        en: 'Easy to do / Hard to do',
+        mm: 'လုပ်ရလွယ်ကူသော / လုပ်ရခက်ခဲသော',
+        ex1Jp: 'このペンはとても書きやすいです。', ex1Mm: 'ဒီဘောပင်က ရေးရတာ အရမ်းလွယ်ကူပါတယ်။',
+        ex2Jp: 'この漢字は覚えにくいです。', ex2Mm: 'ဒီခန်းဂျိက မှတ်ရတာ ခက်ပါတယ်။'
+      },
+      {
+        id: 'g14', level: 'N4', pattern: '～ために', rule: 'Verb (Dictionary form) / Noun + の + ために',
+        en: 'Purpose / In order to ("For the sake of...")',
+        mm: 'ရည်ရွယ်ချက် (~အတွက် / ~ရန်အလို့ငှာ)',
+        ex1Jp: '日本へ留学するために、貯金しています。', ex1Mm: 'ဂျပန်မှာ ပညာတော်သင်သွားဖို့အတွက် ပိုက်ဆံစုနေပါတယ်။',
+        ex2Jp: '健康のために毎日運動します。', ex2Mm: 'ကျန်းမာရေးအတွက် နေ့တိုင်း လေ့ကျင့်ခန်းလုပ်ပါတယ်။'
+      },
+      {
+        id: 'g15', level: 'N4', pattern: '～かもしれません', rule: 'Plain Form + かもしれません',
+        en: 'Possibility / Uncertainty ("Might / Maybe...")',
+        mm: 'ဖြစ်နိုင်ခြေရှိခြင်း (~ကောင်း ~နိုင်ပါတယ်)',
+        ex1Jp: '約束の時間に遅れるかもしれません。', ex1Mm: 'ချိန်းထားတဲ့အချိန်ထက် နောက်ကျကောင်း နောက်ကျနိုင်ပါတယ်။',
+        ex2Jp: '彼はもう帰ったかもしれません。', ex2Mm: 'သူ ပြန်သွားလောက်ပြီ ထင်ပါတယ်။'
+      },
+      {
+        id: 'g16', level: 'N4', pattern: '～ようにします', rule: 'Verb (Dictionary / ない form) + ようにします',
+        en: 'Making an effort to do / not do something',
+        mm: 'ကြိုးစားလုပ်ဆောင်ခြင်း (~အောင် ကြိုးစားမယ်)',
+        ex1Jp: '毎日野菜を食べるようにしています。', ex1Mm: 'နေ့တိုင်း ဟင်းသီးဟင်းရွက် စားဖြစ်အောင် ကြိုးစားနေပါတယ်။',
+        ex2Jp: '遅刻しないようにします。', ex2Mm: 'နောက်မကျအောင် ကြိုးစားပါမယ်။'
+      }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    const STORAGE_KEY = 'learning_by_charm_state_v1';
+    let appState = {
+      currentView: 'home',
+      kotobaLevel: 'ALL',
+      kotobaMode: 'grid',
+      flashcardIndex: 0,
+      kanjiSubTab: 'kanji',
+      kanjiLevel: 'ALL',
+      grammarLevel: 'ALL',
+      mastered: {} // { id: true }
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed.mastered === 'object') {
+            appState.mastered = parsed.mastered;
+          }
+        }
+      } catch (e) {
+        // Fallback when localStorage is blocked
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ mastered: appState.mastered }));
+      } catch (e) {}
+    }
+
+    // ==================== THEME TOGGLE ====================
+    function initTheme() {
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('lbc_theme'); } catch (e) {}
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+      updateThemeIcons();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('lbc_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      updateThemeIcons();
+    }
+
+    function updateThemeIcons() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('moonIcon').classList.toggle('hidden', isDark);
+      document.getElementById('sunIcon').classList.toggle('hidden', !isDark);
+    }
+
+    // ==================== TOAST & SPEECH ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2200);
+    }
+
+    function speakJapanese(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ja-JP';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } else {
+        showToast('Audio pronunciation not supported on this browser');
+      }
+    }
+
+    // ==================== NAVIGATION ====================
+    function navigateTo(viewName) {
+      appState.currentView = viewName;
+
+      // Toggle views
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.remove('hidden');
+
+      // Update Desktop Nav Pills
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === viewName;
+        if (active) {
+          btn.classList.add('btn-cobalt', 'text-white');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        } else {
+          btn.classList.remove('btn-cobalt', 'text-white');
+          btn.classList.add('text-slate-600', 'dark:text-slate-300');
+        }
+      });
+
+      // Update Mobile Nav Pills
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === viewName;
+        if (active) {
+          btn.classList.add('text-cobalt-500', 'dark:text-blue-400', 'neu-inset');
+          btn.classList.remove('text-slate-500', 'dark:text-slate-400');
+        } else {
+          btn.classList.remove('text-cobalt-500', 'dark:text-blue-400', 'neu-inset');
+          btn.classList.add('text-slate-500', 'dark:text-slate-400');
+        }
+      });
+
+      // Render active section
+      if (viewName === 'dashboard') updateDashboardStats();
+      if (viewName === 'kotoba') renderKotoba();
+      if (viewName === 'kanji') renderKanji();
+      if (viewName === 'grammar') renderGrammar();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCategoryWithLevel(category, level) {
+      if (category === 'kotoba') {
+        appState.kotobaLevel = level;
+        navigateTo('kotoba');
+      } else if (category === 'kanji') {
+        appState.kanjiLevel = level;
+        appState.kanjiSubTab = 'kanji';
+        navigateTo('kanji');
+      } else if (category === 'grammar') {
+        appState.grammarLevel = level;
+        navigateTo('grammar');
+      }
+    }
+
+    // ==================== HOME QUICK SEARCH ====================
+    function handleHomeSearch() {
+      const q = document.getElementById('homeQuickSearch').value.trim().toLowerCase();
+      const box = document.getElementById('homeSearchResultsBox');
+      const list = document.getElementById('homeSearchResultsList');
+      const countEl = document.getElementById('homeSearchCount');
+
+      if (!q) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const matches = [];
+
+      KOTOBA_DATA.forEach(item => {
+        if (item.word.toLowerCase().includes(q) || item.reading.includes(q) || item.en.toLowerCase().includes(q) || item.mm.includes(q)) {
+          matches.push({ type: 'Kotoba', level: item.level, title: `${item.word} (${item.reading})`, sub: `${item.en} • ${item.mm}`, action: () => openCategoryWithLevel('kotoba', item.level) });
+        }
+      });
+
+      KANJI_DATA.forEach(item => {
+        if (item.char.includes(q) || item.on.includes(q) || item.kun.includes(q) || item.en.toLowerCase().includes(q) || item.mm.includes(q) || item.radical.toLowerCase().includes(q)) {
+          matches.push({ type: 'Kanji', level: item.level, title: `${item.char} (${item.on} / ${item.kun})`, sub: `${item.en} • ${item.mm}`, action: () => openCategoryWithLevel('kanji', item.level) });
+        }
+      });
+
+      GRAMMAR_DATA.forEach(item => {
+        if (item.pattern.toLowerCase().includes(q) || item.en.toLowerCase().includes(q) || item.mm.includes(q)) {
+          matches.push({ type: 'Grammar', level: item.level, title: item.pattern, sub: `${item.en} • ${item.mm}`, action: () => openCategoryWithLevel('grammar', item.level) });
+        }
+      });
+
+      countEl.textContent = matches.length;
+      box.classList.remove('hidden');
+
+      if (matches.length === 0) {
+        list.innerHTML = `<p class="text-xs sm:text-sm text-slate-500 font-mm col-span-2">ရှာဖွေမှုနှင့် ကိုက်ညီသော ရလဒ် မတွေ့ပါ။ အခြားစကားလုံးဖြင့် ထပ်မံရှာကြည့်ပါ။</p>`;
+        return;
+      }
+
+      list.innerHTML = matches.slice(0, 8).map((m, idx) => `
+        <div data-match-idx="${idx}" class="home-match-card neu-pill rounded-2xl p-3.5 cursor-pointer hover:scale-[1.01] transition-transform flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cobalt-500/15 text-cobalt-600 dark:text-blue-300">${m.type} • ${m.level}</span>
+            </div>
+            <div class="font-jp font-bold text-sm">${m.title}</div>
+            <div class="font-mm text-xs text-slate-500 dark:text-slate-400">${m.sub}</div>
+          </div>
+          <span class="text-cobalt-500 font-bold text-sm">→</span>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.home-match-card').forEach(el => {
+        const idx = Number(el.dataset.matchIdx);
+        el.onclick = matches[idx].action;
+      });
+    }
+
+    // ==================== MASTERY TOGGLE ====================
+    function toggleMastered(id, label) {
+      if (appState.mastered[id]) {
+        delete appState.mastered[id];
+        showToast(`Unmarked: ${label}`);
+      } else {
+        appState.mastered[id] = true;
+        showToast(`Mastered: ${label} ✓`);
+      }
+      saveState();
+      updateDashboardStats();
+      if (appState.currentView === 'kotoba') renderKotoba();
+      if (appState.currentView === 'kanji') renderKanji();
+      if (appState.currentView === 'grammar') renderGrammar();
+    }
+
+    function resetProgress() {
+      appState.mastered = {};
+      saveState();
+      updateDashboardStats();
+      showToast('All study progress has been reset');
+    }
+
+    // ==================== DASHBOARD STATS & QUIZ ====================
+    function updateDashboardStats() {
+      const kMastered = KOTOBA_DATA.filter(i => appState.mastered[i.id]).length;
+      const jMastered = KANJI_DATA.filter(i => appState.mastered[i.id]).length;
+      const gMastered = GRAMMAR_DATA.filter(i => appState.mastered[i.id]).length;
+
+      const totalItems = KOTOBA_DATA.length + KANJI_DATA.length + GRAMMAR_DATA.length;
+      const totalMastered = kMastered + jMastered + gMastered;
+      const overallPct = Math.round((totalMastered / totalItems) * 100);
+
+      // Home badge
+      const homeBadge = document.getElementById('homeMasteredBadge');
+      if (homeBadge) homeBadge.textContent = `${overallPct}% Mastered`;
+
+      // Dashboard cards
+      document.getElementById('dashOverallPct').textContent = `${overallPct}%`;
+      document.getElementById('dashOverallCount').textContent = `${totalMastered} / ${totalItems}`;
+      document.getElementById('dashOverallBar').style.width = `${overallPct}%`;
+
+      document.getElementById('dashKotobaCount').textContent = kMastered;
+      document.getElementById('dashKotobaTotal').textContent = `/ ${KOTOBA_DATA.length}`;
+
+      document.getElementById('dashKanjiCount').textContent = jMastered;
+      document.getElementById('dashKanjiTotal').textContent = `/ ${KANJI_DATA.length}`;
+
+      document.getElementById('dashGrammarCount').textContent = gMastered;
+      document.getElementById('dashGrammarTotal').textContent = `/ ${GRAMMAR_DATA.length}`;
+
+      // N5 vs N4 breakdown
+      const allItems = [...KOTOBA_DATA, ...KANJI_DATA, ...GRAMMAR_DATA];
+      const n5Items = allItems.filter(i => i.level === 'N5');
+      const n4Items = allItems.filter(i => i.level === 'N4');
+
+      const n5Done = n5Items.filter(i => appState.mastered[i.id]).length;
+      const n4Done = n4Items.filter(i => appState.mastered[i.id]).length;
+
+      const n5Pct = Math.round((n5Done / n5Items.length) * 100);
+      const n4Pct = Math.round((n4Done / n4Items.length) * 100);
+
+      document.getElementById('n5PctLabel').textContent = `${n5Pct}%`;
+      document.getElementById('n5Bar').style.width = `${n5Pct}%`;
+
+      document.getElementById('n4PctLabel').textContent = `${n4Pct}%`;
+      document.getElementById('n4Bar').style.width = `${n4Pct}%`;
+    }
+
+    // Mini-Quiz Engine
+    let quizState = { score: 0, total: 0, answered: false, current: null };
+
+    function buildQuizPool() {
+      const pool = [];
+      KOTOBA_DATA.forEach(item => {
+        pool.push({
+          level: item.level,
+          promptSub: 'Kotoba Meaning (ဝေါဟာရ အဓိပ္ပာယ်)',
+          question: `${item.word} (${item.reading})`,
+          correct: `${item.en} (${item.mm})`,
+          explanation: `ဥပမာ - ${item.exJp} (${item.exMm})`,
+          distractors: KOTOBA_DATA.filter(x => x.id !== item.id).map(x => `${x.en} (${x.mm})`)
+        });
+      });
+      KANJI_DATA.forEach(item => {
+        pool.push({
+          level: item.level,
+          promptSub: 'Kanji Reading & Meaning (ခန်းဂျိ)',
+          question: `${item.char}  [Radical: ${item.radical}]`,
+          correct: `${item.en} (${item.mm})`,
+          explanation: `On: ${item.on} | Kun: ${item.kun} — ${item.compounds[0]}`,
+          distractors: KANJI_DATA.filter(x => x.id !== item.id).map(x => `${x.en} (${x.mm})`)
+        });
+      });
+      GRAMMAR_DATA.forEach(item => {
+        pool.push({
+          level: item.level,
+          promptSub: 'Grammar Meaning (သဒ္ဒါ အဓိပ္ပာယ်)',
+          question: item.pattern,
+          correct: item.mm,
+          explanation: `${item.rule} — ဥပမာ: ${item.ex1Jp}`,
+          distractors: GRAMMAR_DATA.filter(x => x.id !== item.id).map(x => x.mm)
+        });
+      });
+      return pool;
+    }
+
+    function nextQuizQuestion() {
+      const pool = buildQuizPool();
+      const q = pool[Math.floor(Math.random() * pool.length)];
+      const shuffledDistractors = q.distractors.sort(() => 0.5 - Math.random()).slice(0, 3);
+      const options = [q.correct, ...shuffledDistractors].sort(() => 0.5 - Math.random());
+
+      quizState.current = q;
+      quizState.answered = false;
+
+      document.getElementById('quizLevelBadge').textContent = q.level;
+      document.getElementById('quizPromptSub').textContent = q.promptSub;
+      document.getElementById('quizQuestion').textContent = q.question;
+
+      const fb = document.getElementById('quizFeedback');
+      fb.classList.add('hidden');
+      fb.textContent = '';
+
+      const optionsBox = document.getElementById('quizOptions');
+      optionsBox.innerHTML = options.map((opt, i) => `
+        <button onclick="submitQuizAnswer(this, ${JSON.stringify(opt).replace(/"/g, '&quot;')})"
+                class="quiz-opt-btn neu-pill rounded-2xl p-3.5 text-left text-xs sm:text-sm font-mm font-semibold hover:scale-[1.01] transition-all">
+          <span class="inline-block w-6 h-6 rounded-full neu-inset text-center leading-6 text-xs mr-2 font-sans">${String.fromCharCode(65 + i)}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+    }
+
+    function submitQuizAnswer(btnEl, chosen) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      quizState.total += 1;
+
+      const isCorrect = chosen === quizState.current.correct;
+      if (isCorrect) quizState.score += 1;
+
+      document.getElementById('quizScore').textContent = quizState.score;
+      document.getElementById('quizTotal').textContent = quizState.total;
+
+      document.querySelectorAll('.quiz-opt-btn').forEach(b => {
+        b.disabled = true;
+        if (b.textContent.includes(quizState.current.correct)) {
+          b.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-500/15');
+        } else if (b === btnEl && !isCorrect) {
+          b.classList.add('ring-2', 'ring-rose-500', 'bg-rose-500/15');
+        }
+      });
+
+      const fb = document.getElementById('quizFeedback');
+      fb.classList.remove('hidden');
+      fb.innerHTML = isCorrect
+        ? `<span class="text-emerald-600 dark:text-emerald-400 font-bold">✓ မှန်ကန်ပါသည်!</span> ${quizState.current.explanation}`
+        : `<span class="text-rose-600 dark:text-rose-400 font-bold">✕ မှားယွင်းနေပါသည်။</span> အဖြေမှန်: <strong>${quizState.current.correct}</strong><br><span class="text-xs opacity-85">${quizState.current.explanation}</span>`;
+    }
+
+    // ==================== KOTOBA RENDERING & FLASHCARDS ====================
+    function setKotobaLevel(lvl) {
+      appState.kotobaLevel = lvl;
+      appState.flashcardIndex = 0;
+      renderKotoba();
+    }
+
+    function setKotobaMode(mode) {
+      appState.kotobaMode = mode;
+      const gridBtn = document.getElementById('kotobaModeGridBtn');
+      const flashBtn = document.getElementById('kotobaModeFlashBtn');
+
+      if (mode === 'grid') {
+        gridBtn.classList.add('btn-cobalt', 'text-white');
+        gridBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        flashBtn.classList.remove('btn-cobalt', 'text-white');
+        flashBtn.classList.add('text-slate-600', 'dark:text-slate-300');
+      } else {
+        flashBtn.classList.add('btn-cobalt', 'text-white');
+        flashBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        gridBtn.classList.remove('btn-cobalt', 'text-white');
+        gridBtn.classList.add('text-slate-600', 'dark:text-slate-300');
+      }
+      renderKotoba();
+    }
+
+    function getFilteredKotoba() {
+      const q = (document.getElementById('kotobaSearch')?.value || '').trim().toLowerCase();
+      return KOTOBA_DATA.filter(item => {
+        const lvlMatch = appState.kotobaLevel === 'ALL' || item.level === appState.kotobaLevel;
+        const qMatch = !q || item.word.toLowerCase().includes(q) || item.reading.includes(q) || item.en.toLowerCase().includes(q) || item.mm.includes(q);
+        return lvlMatch && qMatch;
+      });
+    }
+
+    function renderKotoba() {
+      // Update level pill buttons
+      document.querySelectorAll('.klevel-btn').forEach(btn => {
+        const active = btn.dataset.klevel === appState.kotobaLevel;
+        btn.className = active
+          ? 'klevel-btn px-3.5 py-1.5 rounded-full text-xs font-bold btn-cobalt'
+          : 'klevel-btn px-3.5 py-1.5 rounded-full text-xs font-bold neu-pill text-slate-600 dark:text-slate-300';
+      });
+
+      const items = getFilteredKotoba();
+      const gridEl = document.getElementById('kotobaGridContainer');
+      const fcEl = document.getElementById('kotobaFlashcardContainer');
+
+      if (appState.kotobaMode === 'grid') {
+        gridEl.classList.remove('hidden');
+        fcEl.classList.add('hidden');
+
+        if (items.length === 0) {
+          gridEl.innerHTML = `<div class="col-span-full neu-card rounded-3xl p-8 text-center font-mm text-sm text-slate-500">စကားလုံး မတွေ့ပါ။</div>`;
+          return;
+        }
+
+        gridEl.innerHTML = items.map(item => {
+          const done = !!appState.mastered[item.id];
+          return `
+            <div class="neu-card neu-card-hover rounded-3xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.level === 'N5' ? 'bg-sky-500/15 text-sky-600 dark:text-sky-300' : 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300'}">
+                      ${item.level}
+                    </span>
+                    <span class="text-[11px] font-medium text-slate-400">${item.pos}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="speakJapanese('${item.word}')" title="Listen" class="w-8 h-8 rounded-full neu-pill flex items-center justify-center text-xs hover:scale-105">
+                      🔊
+                    </button>
+                    <button onclick="toggleMastered('${item.id}', '${item.word}')" title="Mark Mastered"
+                            class="w-8 h-8 rounded-full neu-pill flex items-center justify-center text-xs font-bold ${done ? 'text-emerald-500 ring-2 ring-emerald-500/50' : 'text-slate-400'}">
+                      ✓
+                    </button>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="font-jp text-xs text-slate-500 dark:text-slate-400">${item.reading}</div>
+                  <div class="font-jp text-2xl font-bold tracking-tight">${item.word}</div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="text-sm font-bold text-slate-800 dark:text-slate-100">${item.en}</div>
+                  <div class="font-mm text-sm font-semibold text-cobalt-600 dark:text-blue-300">${item.mm}</div>
+                </div>
+              </div>
+
+              <div class="neu-inset rounded-2xl p-3 text-xs space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-jp font-medium">${item.exJp}</p>
+                  <button onclick="speakJapanese('${item.exJp}')" class="text-cobalt-500 shrink-0 hover:scale-110">🔊</button>
+                </div>
+                <p class="font-mm text-slate-500 dark:text-slate-400">${item.exMm}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        gridEl.classList.add('hidden');
+        fcEl.classList.remove('hidden');
+        renderFlashcard(items);
+      }
+    }
+
+    function renderFlashcard(items) {
+      if (!items) items = getFilteredKotoba();
+      if (items.length === 0) return;
+      if (appState.flashcardIndex >= items.length) appState.flashcardIndex = 0;
+      if (appState.flashcardIndex < 0) appState.flashcardIndex = items.length - 1;
+
+      const card = items[appState.flashcardIndex];
+      document.getElementById('flashcardInner').classList.remove('rotate-y-180');
+      document.getElementById('fcIndex').textContent = appState.flashcardIndex + 1;
+      document.getElementById('fcTotal').textContent = items.length;
+      document.getElementById('fcLevelBadge').textContent = card.level;
+      document.getElementById('fcReading').textContent = card.reading;
+      document.getElementById('fcWord').textContent = card.word;
+      document.getElementById('fcPos').textContent = card.pos;
+      document.getElementById('fcMeaningEn').textContent = card.en;
+      document.getElementById('fcMeaningMm').textContent = card.mm;
+      document.getElementById('fcExampleJp').textContent = card.exJp;
+      document.getElementById('fcExampleMm').textContent = card.exMm;
+
+      const done = !!appState.mastered[card.id];
+      const mBtn = document.getElementById('fcMasterBtn');
+      mBtn.textContent = done ? '✓ Mastered' : 'Mark Mastered';
+      mBtn.classList.toggle('ring-2', done);
+      mBtn.classList.toggle('ring-emerald-500', done);
+    }
+
+    function flipFlashcard() {
+      document.getElementById('flashcardInner').classList.toggle('rotate-y-180');
+    }
+    function nextFlashcard() {
+      appState.flashcardIndex += 1;
+      renderFlashcard();
+    }
+    function prevFlashcard() {
+      appState.flashcardIndex -= 1;
+      renderFlashcard();
+    }
+    function speakCurrentFlashcard() {
+      const items = getFilteredKotoba();
+      if (items[appState.flashcardIndex]) speakJapanese(items[appState.flashcardIndex].word);
+    }
+    function toggleCurrentFlashcardMastered() {
+      const items = getFilteredKotoba();
+      const card = items[appState.flashcardIndex];
+      if (card) {
+        toggleMastered(card.id, card.word);
+        renderFlashcard(items);
+      }
+    }
+
+    // ==================== KANJI & RADICALS RENDERING ====================
+    function setKanjiSubTab(tab) {
+      appState.kanjiSubTab = tab;
+      const kBtn = document.getElementById('kanjiTabBtn');
+      const rBtn = document.getElementById('radicalTabBtn');
+      const kPane = document.getElementById('kanjiCharactersPane');
+      const rPane = document.getElementById('radicalsPane');
+
+      if (tab === 'kanji') {
+        kBtn.classList.add('btn-cobalt', 'text-white');
+        kBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        rBtn.classList.remove('btn-cobalt', 'text-white');
+        rBtn.classList.add('text-slate-600', 'dark:text-slate-300');
+        kPane.classList.remove('hidden');
+        rPane.classList.add('hidden');
+        renderKanji();
+      } else {
+        rBtn.classList.add('btn-cobalt', 'text-white');
+        rBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        kBtn.classList.remove('btn-cobalt', 'text-white');
+        kBtn.classList.add('text-slate-600', 'dark:text-slate-300');
+        rPane.classList.remove('hidden');
+        kPane.classList.add('hidden');
+        renderRadicals();
+      }
+    }
+
+    function setKanjiLevel(lvl) {
+      appState.kanjiLevel = lvl;
+      renderKanji();
+    }
+
+    function renderKanji() {
+      document.querySelectorAll('.jlevel-btn').forEach(btn => {
+        const active = btn.dataset.jlevel === appState.kanjiLevel;
+        btn.className = active
+          ? 'jlevel-btn px-3.5 py-1.5 rounded-full text-xs font-bold btn-cobalt'
+          : 'jlevel-btn px-3.5 py-1.5 rounded-full text-xs font-bold neu-pill text-slate-600 dark:text-slate-300';
+      });
+
+      const q = (document.getElementById('kanjiSearch')?.value || '').trim().toLowerCase();
+      const items = KANJI_DATA.filter(item => {
+        const lvlMatch = appState.kanjiLevel === 'ALL' || item.level === appState.kanjiLevel;
+        const qMatch = !q || item.char.includes(q) || item.on.includes(q) || item.kun.includes(q) || item.en.toLowerCase().includes(q) || item.mm.includes(q) || item.radical.toLowerCase().includes(q);
+        return lvlMatch && qMatch;
+      });
+
+      const container = document.getElementById('kanjiGridContainer');
+      if (items.length === 0) {
+        container.innerHTML = `<div class="col-span-full neu-card rounded-3xl p-8 text-center font-mm text-sm text-slate-500">ခန်းဂျိ မတွေ့ပါ။</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const done = !!appState.mastered[item.id];
+        return `
+          <div class="neu-card neu-card-hover rounded-3xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-16 h-16 rounded-2xl neu-pill flex items-center justify-center font-jp text-4xl font-bold text-indigo-600 dark:text-indigo-300 shrink-0">
+                    ${item.char}
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.level === 'N5' ? 'bg-sky-500/15 text-sky-600 dark:text-sky-300' : 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300'}">${item.level}</span>
+                      <span class="text-[11px] text-slate-400">${item.strokes} strokes</span>
+                    </div>
+                    <div class="text-base font-extrabold">${item.en}</div>
+                    <div class="font-mm text-sm font-semibold text-cobalt-600 dark:text-blue-300">${item.mm}</div>
+                  </div>
+                </div>
+
+                <button onclick="toggleMastered('${item.id}', '${item.char}')" title="Mark Mastered"
+                        class="w-8 h-8 rounded-full neu-pill flex items-center justify-center text-xs font-bold shrink-0 ${done ? 'text-emerald-500 ring-2 ring-emerald-500/50' : 'text-slate-400'}">
+                  ✓
+                </button>
+              </div>
+
+              <!-- Radical Breakdown Pill -->
+              <div class="neu-inset rounded-2xl px-3.5 py-2 mb-3 text-xs">
+                <span class="font-bold text-slate-500 dark:text-slate-400">Radical: </span>
+                <span class="font-jp font-semibold">${item.radical}</span>
+              </div>
+
+              <!-- On & Kun Readings -->
+              <div class="grid grid-cols-2 gap-2 text-xs mb-3">
+                <div class="neu-pill rounded-xl p-2.5">
+                  <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">On'yomi (音)</span>
+                  <span class="font-jp font-semibold">${item.on}</span>
+                </div>
+                <div class="neu-pill rounded-xl p-2.5">
+                  <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">Kun'yomi (訓)</span>
+                  <span class="font-jp font-semibold">${item.kun}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compounds -->
+            <div class="pt-2.5 border-t border-slate-200/60 dark:border-slate-700/60 space-y-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Examples</span>
+              ${item.compounds.map(c => `<div class="font-jp text-xs text-slate-700 dark:text-slate-300">• ${c}</div>`).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRadicals() {
+      const container = document.getElementById('radicalsGridContainer');
+      container.innerHTML = RADICALS_DATA.map(r => `
+        <div class="neu-card rounded-3xl p-5 flex items-start gap-4">
+          <div class="w-14 h-14 rounded-2xl neu-pill flex items-center justify-center font-jp text-2xl font-bold text-cobalt-600 dark:text-blue-300 shrink-0">
+            ${r.symbol}
+          </div>
+          <div class="space-y-1">
+            <div class="font-jp text-xs font-bold text-slate-400">${r.name}</div>
+            <div class="text-base font-extrabold">${r.en}</div>
+            <div class="font-mm text-xs font-semibold text-cobalt-600 dark:text-blue-300">${r.mm}</div>
+            <div class="font-jp text-xs text-slate-500 dark:text-slate-400 pt-1">Ex: ${r.examples}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== GRAMMAR RENDERING ====================
+    function setGrammarLevel(lvl) {
+      appState.grammarLevel = lvl;
+      renderGrammar();
+    }
+
+    function renderGrammar() {
+      document.querySelectorAll('.glevel-btn').forEach(btn => {
+        const active = btn.dataset.glevel === appState.grammarLevel;
+        btn.className = active
+          ? 'glevel-btn px-3.5 py-1.5 rounded-full text-xs font-bold btn-cobalt'
+          : 'glevel-btn px-3.5 py-1.5 rounded-full text-xs font-bold neu-pill text-slate-600 dark:text-slate-300';
+      });
+
+      const q = (document.getElementById('grammarSearch')?.value || '').trim().toLowerCase();
+      const items = GRAMMAR_DATA.filter(item => {
+        const lvlMatch = appState.grammarLevel === 'ALL' || item.level === appState.grammarLevel;
+        const qMatch = !q || item.pattern.toLowerCase().includes(q) || item.en.toLowerCase().includes(q) || item.mm.includes(q);
+        return lvlMatch && qMatch;
+      });
+
+      const container = document.getElementById('grammarListContainer');
+      if (items.length === 0) {
+        container.innerHTML = `<div class="col-span-full neu-card rounded-3xl p-8 text-center font-mm text-sm text-slate-500">သဒ္ဒါပုံစံ မတွေ့ပါ။</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const done = !!appState.mastered[item.id];
+        return `
+          <div class="neu-card neu-card-hover rounded-3xl p-6 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${item.level === 'N5' ? 'bg-sky-500/15 text-sky-600 dark:text-sky-300' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'}">
+                  JLPT ${item.level}
+                </span>
+                <button onclick="toggleMastered('${item.id}', '${item.pattern}')" title="Mark Mastered"
+                        class="px-3 py-1 rounded-full neu-pill text-xs font-bold flex items-center gap-1 ${done ? 'text-emerald-500 ring-2 ring-emerald-500/50' : 'text-slate-400'}">
+                  <span>✓</span>
+                  <span>${done ? 'Mastered' : 'Mark Done'}</span>
+                </button>
+              </div>
+
+              <h3 class="font-jp text-xl sm:text-2xl font-extrabold text-cobalt-600 dark:text-blue-300 mb-2">
+                ${item.pattern}
+              </h3>
+
+              <div class="neu-pill rounded-xl px-3 py-2 text-xs font-jp font-semibold text-slate-700 dark:text-slate-200 mb-3 inline-block">
+                接続: ${item.rule}
+              </div>
+
+              <p class="text-sm font-bold mb-0.5">${item.en}</p>
+              <p class="font-mm text-sm text-slate-600 dark:text-slate-300">${item.mm}</p>
+            </div>
+
+            <div class="neu-inset rounded-2xl p-4 space-y-3 text-xs">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-jp text-sm font-semibold">${item.ex1Jp}</p>
+                  <button onclick="speakJapanese('${item.ex1Jp}')" class="text-cobalt-500 shrink-0 hover:scale-110">🔊</button>
+                </div>
+                <p class="font-mm text-slate-500 dark:text-slate-400 mt-0.5">${item.ex1Mm}</p>
+              </div>
+              <div class="pt-2 border-t border-slate-200/50 dark:border-slate-700/50">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-jp text-sm font-semibold">${item.ex2Jp}</p>
+                  <button onclick="speakJapanese('${item.ex2Jp}')" class="text-cobalt-500 shrink-0 hover:scale-110">🔊</button>
+                </div>
+                <p class="font-mm text-slate-500 dark:text-slate-400 mt-0.5">${item.ex2Mm}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadState();
+      updateDashboardStats();
+      nextQuizQuestion();
+      navigateTo('home');
+    });
+  </script>
+</body>
+</html>
